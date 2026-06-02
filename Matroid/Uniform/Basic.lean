@@ -102,7 +102,8 @@ theorem unifOn_rank_eq (hk : (k : ℕ∞) ≤ E.encard) : (unifOn E k).rank = k 
 
 @[simp]
 theorem unifOn_rankPos_iff : (unifOn E k).RankPos ↔ 1 ≤ k ∧ E.Nonempty := by
-  simp [← eRank_ne_zero_iff, unifOn_eRank_eq, ← ENat.one_le_iff_ne_zero, and_comm]
+  rw [← eRank_ne_zero_iff, unifOn_eRank_eq, ← pos_iff_ne_zero, lt_min_iff,
+    Set.encard_pos, Nat.cast_pos, and_comm, Nat.lt_iff_add_one_le, Nat.zero_add]
 
 
 instance {k : ℕ} {E : Set α} : RankFinite (unifOn E k) := by
