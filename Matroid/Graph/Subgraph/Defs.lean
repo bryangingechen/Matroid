@@ -72,7 +72,7 @@ section deleteVerts
 
 -- instance : HSub (Graph α β) α (Graph α β) where
 --   hSub G x := G - ({x} : Set α)
-scoped notation:51 G:100 " - " S:100 => Graph.deleteVerts G S
+scoped notation:65 G:100 " - " S:100 => Graph.deleteVerts G S
 
 lemma deleteVerts_def (G : Graph α β) (X : Set α) : G - X = G [V(G) \ X] := rfl
 
